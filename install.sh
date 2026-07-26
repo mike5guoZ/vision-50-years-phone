@@ -1,7 +1,6 @@
 #!/data/data/com.termux/files/usr/bin/bash
 # Vision 50 Years Phone - One-Command Installer
-# Usage in Termux:  curl -fsSL https://raw.githubusercontent.com/
-50YearsPhone/vision-50-years-phone/main/install.sh | bash
+# Usage in Termux:  curl -fsSL https://raw.githubusercontent.com/50YearsPhone/vision-50-years-phone/main/install.sh | bash
 
 echo "=============================================="
 echo "  Vision 50 Years Phone - Installer"
@@ -13,8 +12,7 @@ pkg update -y && pkg install -y termux-api android-tools python cronie
 
 # 2. Download the health-check skill
 echo "[2/4] Downloading health skill..."
-curl -fsSL https://raw.githubusercontent.com/
-50YearsPhone/vision-50-years-phone/main/v50y_cleanup.sh -o ~/v50y_cleanup.sh
+curl -fsSL https://raw.githubusercontent.com/50YearsPhone/vision-50-years-phone/main/v50y_cleanup.sh -o ~/v50y_cleanup.sh
 chmod +x ~/v50y_cleanup.sh
 
 # 3. Schedule it nightly at 2am
