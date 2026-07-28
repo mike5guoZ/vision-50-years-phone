@@ -1,30 +1,44 @@
-# Vision 50 Years Phone
+# 🛰️ Vision 50 Years Phone
 
-**Make your old Android phone faster and healthier over time — instead of slower.**
+> *Exploring lightweight, non-rooted maintenance concepts to keep older Android phones fast, responsive, and out of landfills.*
 
-No root. No new hardware. 20-minute install. Open source.
+---
 
-## What it does
-- Monitors battery, storage, thermal, and RAM health every night
-- Clears junk caches automatically (with your confirmation)
-- Speeds up the interface on older phones
-- Warns you *before* storage or heat becomes a problem
-- All processing stays on your phone. Nothing is uploaded.
+## 🌟 The Vision
 
-## Install (Android 10+, no root)
-1. Install [Termux](https://f-droid.org/en/packages/com.termux/) and Termux:API from F-Droid
-2. Enable Developer Options (Settings > About Phone > tap Build Number 7x) and Wireless Debugging
-3. In Termux, run:
-   ```
-   curl -fsSL https://raw.githubusercontent.com/50YearsPhone/vision-50-years-phone/main/install.sh | bash
-   ```
+Satellites operate in deep space for 50 years because they rely on lean, disciplined, highly optimized software routines. 
 
-## Why
-Phones don't wear out. Software bloat, runaway background apps, and battery aging make them *feel* slow. This fixes the software side — and keeps your phone useful for years longer.
+Modern smartphone hardware shouldn't become e-waste after just a few years due to background bloat, runaway caches, and lack of maintenance. The long-term goal of **Vision 50 Years Phone** is to explore whether we can build a lightweight **system maintenance utility** for Android that extends the usable lifespan of older hardware without requiring complex root access.
 
-## Status
-Phase 1 (early). Tested on: [Galaxy S8+].
-Contributions welcome — especially device profiles and battery data.
+---
 
-## License
-MIT
+## 📖 Project Background & Transparency
+
+* **Creator:** Mike Zhun Guo ([@mike5gao](https://github.com/mike5gao))
+* **Background:** I am a former orthopedic surgeon currently driving for Uber while teaching myself software development and AI tools.
+* **Code Implementation:** The current scripts in this repository were **generated using Claude (AI)** based on my high-level concepts and prompts.
+
+Because I don't come from a formal software engineering background, this repository represents an early, amateur prototype built through human-AI experimentation.
+
+---
+
+## ⚠️ Current Limitations & Technical Reality
+
+Following constructive feedback from the community (notably on Hacker News), I want to be upfront about the current implementation:
+
+1. **Android Sandboxing:** Standard user-space apps (and Termux scripts without root) cannot clear global app caches across the OS due to Android’s security model.
+2. **Current Utility:** Clearing local Termux `/tmp` or `~/.cache` directories does not clean system-wide bloatware.
+3. **Status:** This project is currently a **conceptual framework** and learning experiment, not a production-ready OS optimizer.
+
+---
+
+## 🤝 Open for Advice & Contributions
+
+I welcome constructive advice, code reviews, and Pull Requests from experienced Android engineers and Linux developers!
+
+* **Core Question:** *Is there a viable way to perform lightweight, non-rooted automated device maintenance on modern Android, or is ADB/root strictly required?*
+* Feel free to open an **Issue** or submit a **Pull Request** if you'd like to share technical guidance or contribute to the project architecture.
+
+---
+
+*License: MIT*
