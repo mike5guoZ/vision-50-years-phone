@@ -4,7 +4,7 @@ date: 2026-12-30
 ---
 # Desktop and cross-device
 
-[Contents](index.md) · [← part-3.md](part-3.md) · [part-5.md →](part-5.md)
+[Contents](./) · [← part-3.md](50-years-phone4.html) · [part-5.md →](50-years-phone6.html)
 
 > The computer branch. Restored to the plan as a gated second phase after the Android work passes its exits.
 
@@ -19,7 +19,7 @@ The 50 Years Phone thesis — an AI governor that keeps hardware healthy and use
 
 Microsoft has moved fastest on the built-in side. Two 2026 features are directly analogous to 50 Years Phone components. First, the agent in Windows Settings: starting in Windows 11 version 24H2 with update KB5062660, an on-device AI agent uses a lightweight local model called Settings MU to find and change settings, and — with user permission — automate the process of changing them. A user can state an intent in natural language (‘my mouse pointer is too small’) and the agent recommends and, on approval, applies the change. This is currently limited to Copilot+ PCs. Second, at Build 2026, Microsoft demonstrated a fleet of autonomous AI agents that personalise Windows end-to-end from a single sentence — installing tools, switching themes, arranging layouts, updating drivers, and tuning the power plan, without manual clicks.
 
-Third, and most directly aligned with the 50 Years Phone thesis, Windows 2026 introduced Predictive Health: a machine-learning model that continuously monitors storage SMART data, system temperatures, battery charge cycles, and fan-speed anomalies to forecast hardware failures. If an SSD’s wear-levelling count rises faster than the fleet average, the user is notified weeks before failure with step-by-step backup and replacement instructions. This is precisely the ADDS predictive-maintenance model (The section "[Auto-Detection and Adaptive Installation](technical-reference-part-1.md#auto-detection-and-adaptive-installation)") implemented by Microsoft for the desktop — strong validation that the approach is correct, and a clear signal about where 50 Years Phone Desktop must differentiate.
+Third, and most directly aligned with the 50 Years Phone thesis, Windows 2026 introduced Predictive Health: a machine-learning model that continuously monitors storage SMART data, system temperatures, battery charge cycles, and fan-speed anomalies to forecast hardware failures. If an SSD’s wear-levelling count rises faster than the fleet average, the user is notified weeks before failure with step-by-step backup and replacement instructions. This is precisely the ADDS predictive-maintenance model (The section "[Auto-Detection and Adaptive Installation](50-years-phone6.html#auto-detection-and-adaptive-installation)") implemented by Microsoft for the desktop — strong validation that the approach is correct, and a clear signal about where 50 Years Phone Desktop must differentiate.
 
 
 | Windows 2026 feature | What it does | 50 Years Phone equivalent | Where V50YP differs |
@@ -49,13 +49,13 @@ The most relevant verified data point for the user’s question: a documented Ju
 
 ### Why old computers slow down: the desktop cause map
 
-The desktop causes of slowdown parallel the mobile causes (The section "[Why Android phones slow down: the complete cause map](part-2.md#why-android-phones-slow-down-the-complete-cause-map)") but with important desktop-specific additions.
+The desktop causes of slowdown parallel the mobile causes (The section "[Why Android phones slow down: the complete cause map](50-years-phone3.html#why-android-phones-slow-down-the-complete-cause-map)") but with important desktop-specific additions.
 
 
 | Cause | Desktop-specific mechanism | 50 Years Phone Desktop remedy |
 | --- | --- | --- |
 | Storage fragmentation and fill | HDD fragmentation · SSD slowdown near capacity · Windows temp and update cache bloat | Agent-scheduled cleanup of temp, cache, old restore points, with transparent preview |
-| Registry cruft (Windows) | Orphaned registry entries after uninstalls · hard for non-technical users to clean safely | Agent identifies and backs up before removing (Win11Debloat backup discipline, The section "[Win11Debloat: the desktop precedent for 50 Years Phone’s Android debloat](part-3.md#win11debloat-the-desktop-precedent-for-50-years-phones-android-debloat)") |
+| Registry cruft (Windows) | Orphaned registry entries after uninstalls · hard for non-technical users to clean safely | Agent identifies and backs up before removing (Win11Debloat backup discipline, The section "[Win11Debloat: the desktop precedent for 50 Years Phone’s Android debloat](50-years-phone4.html#win11debloat-the-desktop-precedent-for-50-years-phones-android-debloat)") |
 | Startup and background bloat | Dozens of auto-start programs and background services accumulate | Agent analyses startup impact, recommends disabling, applies on confirmation |
 | Bloatware and telemetry | OEM preinstalled apps, telemetry services, unwanted Store apps | Win11Debloat-style removal with per-item risk rating and rollback |
 | Driver drift | Outdated or conflicting drivers degrade performance and stability | Agent detects, recommends updates, stages with restore point before applying |
@@ -65,7 +65,7 @@ The desktop causes of slowdown parallel the mobile causes (The section "[Why And
 
 ### 50 Years Phone Desktop: the architecture
 
-50 Years Phone Desktop applies the same five-layer governor stack (The section "[Three Deployment Scenarios](technical-reference-part-1.md#three-deployment-scenarios)") to computers, with desktop-appropriate components. The key advantage over mobile: desktops have no equivalent of Android’s locked-down sandbox, so the governance layer has far deeper legitimate access without root exploits — PowerShell, systemd, launchd, and full filesystem access are available to a user-authorised agent by design.
+50 Years Phone Desktop applies the same five-layer governor stack (The section "[Three Deployment Scenarios](50-years-phone6.html#three-deployment-scenarios)") to computers, with desktop-appropriate components. The key advantage over mobile: desktops have no equivalent of Android’s locked-down sandbox, so the governance layer has far deeper legitimate access without root exploits — PowerShell, systemd, launchd, and full filesystem access are available to a user-authorised agent by design.
 
 
 | Layer | Mobile (Android) | Desktop (Windows / macOS / Linux) |
@@ -81,7 +81,7 @@ The desktop white-box execution model is identical to mobile: the agent proposes
 
 ### The differentiation on desktop: same as mobile, plus fleet longevity
 
-50 Years Phone Desktop differentiates on the same axes as the mobile product — open source, local-first, works on old hardware Microsoft excludes, transparent and reversible, longevity-oriented rather than one-time cleanup. It adds one desktop-specific opportunity: institutional fleet longevity. Schools, libraries, non-profits, and developing-world organisations run large fleets of aging PCs. A 50 Years Phone Desktop agent that keeps a 7-year-old computer lab running for another 5 years, with per-device health governance and predictive failure warnings, has clear institutional value and aligns with the FDE go-to-market from The section "[Palantir FDE: the model 50 Years Phone Phase 2 should copy](part-3.md#palantir-fde-the-model-50-years-phone-phase-2-should-copy)".
+50 Years Phone Desktop differentiates on the same axes as the mobile product — open source, local-first, works on old hardware Microsoft excludes, transparent and reversible, longevity-oriented rather than one-time cleanup. It adds one desktop-specific opportunity: institutional fleet longevity. Schools, libraries, non-profits, and developing-world organisations run large fleets of aging PCs. A 50 Years Phone Desktop agent that keeps a 7-year-old computer lab running for another 5 years, with per-device health governance and predictive failure warnings, has clear institutional value and aligns with the FDE go-to-market from The section "[Palantir FDE: the model 50 Years Phone Phase 2 should copy](50-years-phone4.html#palantir-fde-the-model-50-years-phone-phase-2-should-copy)".
 
 
 | Product | Requires new hardware? | Open source? | Old-machine focus? | Longevity vs one-time? |
@@ -112,24 +112,24 @@ Yes, on both — but through different execution channels, because the two platf
 | --- | --- | --- | --- |
 | Old computer (Windows) | PowerShell via opencode / OpenClaw | Full maintenance: Event Viewer analysis, disk cleanup, bloatware removal, driver fixes, startup optimisation | Needs user authorisation · no new hardware required |
 | Old computer (macOS/Linux) | bash/zsh + launchd/systemd | Cleanup, service management, snapshot-protected changes | Standard user permissions suffice for most tasks |
-| Old phone (Android) | Termux + ADB-over-WiFi (The section "[The 50 Years Phone Phase 1 automation: complete implementation](technical-reference-part-2.md#the-50-years-phone-phase-1-automation-complete-implementation)") | Cache clear, settings changes, background limits, thermal and battery monitoring | No root · requires one-time ADB pairing · cannot touch other apps’ private data |
-| Old phone (iOS) | Control-plane only (The section "[Can 50 Years Phone run on iPhone? The honest feasibility analysis](technical-reference-part-2.md#can-50-years-phone-run-on-iphone-the-honest-feasibility-analysis)") | Advise on own battery/storage · command a remote agent · run on-device model | Cannot execute system maintenance · iOS forbids it |
+| Old phone (Android) | Termux + ADB-over-WiFi (The section "[The 50 Years Phone Phase 1 automation: complete implementation](50-years-phone6.html#the-50-years-phone-phase-1-automation-complete-implementation)") | Cache clear, settings changes, background limits, thermal and battery monitoring | No root · requires one-time ADB pairing · cannot touch other apps’ private data |
+| Old phone (iOS) | Control-plane only (The section "[Can 50 Years Phone run on iPhone? The honest feasibility analysis](50-years-phone4.html#can-50-years-phone-run-on-iphone-the-honest-feasibility-analysis)") | Advise on own battery/storage · command a remote agent · run on-device model | Cannot execute system maintenance · iOS forbids it |
 
 The unifying insight: opencode on a computer and the 50 Years Phone cleanup skill on a phone are the same architecture — natural language in, verified shell action out, result observed, evidence logged. The agent brain (Hermes or OpenClaw) is identical across devices. Only the bottom execution layer differs: PowerShell on Windows, bash on Linux/macOS, ADB and Termux on Android. This is why 50 Years Phone can present one consistent conversational interface across a user’s whole fleet — phone, laptop, and desktop — while the governance layer speaks each platform’s native control language underneath.
 
 
 ### How the agent learns skills across devices, OSes, and app settings
 
-This is the hardest and most valuable question. A single hardcoded script cannot cover the diversity of Android vendors, Windows versions, Linux distributions, and the thousands of apps each with its own settings layout. The Cotroneo et al. finding (The section "[Evidence base and precise problem framing: what is proven, what is vision](technical-reference-part-2.md#evidence-base-and-precise-problem-framing-what-is-proven-what-is-vision)") proved aging is device-and-vendor-specific; the corollary is that the fix must be too. 50 Years Phone learns skills through a five-mechanism layered approach rather than a single model.
+This is the hardest and most valuable question. A single hardcoded script cannot cover the diversity of Android vendors, Windows versions, Linux distributions, and the thousands of apps each with its own settings layout. The Cotroneo et al. finding (The section "[Evidence base and precise problem framing: what is proven, what is vision](50-years-phone2.html#evidence-base-and-precise-problem-framing-what-is-proven-what-is-vision)") proved aging is device-and-vendor-specific; the corollary is that the fix must be too. 50 Years Phone learns skills through a five-mechanism layered approach rather than a single model.
 
 
 | Mechanism | How it works | What it handles | Where it lives |
 | --- | --- | --- | --- |
 | 1. Deterministic skill library | Human-authored, reviewed skills for known tasks (clear cache, limit background) with per-platform variants | The common 80% of maintenance tasks that are stable across devices | ZeroClaw skill catalog · versioned, signed |
 | 2. Capability probing | On first run, the agent detects OS version, vendor, available APIs, and permission level, then selects the matching skill variant | Device and OS diversity · picks the right variant automatically | ADDS device-profile detection |
-| 3. Vision-language screen understanding | For unknown app settings screens, the on-device VLM reads the UI the way a human would (The section "[Building a mobile computer-use agent: the on-device VLM implementation path](technical-reference-part-2.md#building-a-mobile-computer-use-agent-the-on-device-vlm-implementation-path)") and navigates by what it sees | The long tail of app-specific settings with no API | Mobile CUA · DroidRun + Qwen2-VL fallback |
+| 3. Vision-language screen understanding | For unknown app settings screens, the on-device VLM reads the UI the way a human would (The section "[Building a mobile computer-use agent: the on-device VLM implementation path](50-years-phone4.html#building-a-mobile-computer-use-agent-the-on-device-vlm-implementation-path)") and navigates by what it sees | The long tail of app-specific settings with no API | Mobile CUA · DroidRun + Qwen2-VL fallback |
 | 4. Per-device memory | Hermes MEMORY.md records what worked on this specific device and what did not, refining future decisions | This device’s unique aging profile and user preferences | On-device MEMORY.md · user-owned |
-| 5. Community skill sharing | Users contribute device profiles and skills to a shared catalog; ARD-style discovery finds the right one at runtime | New devices and new apps the core team never saw | GitHub / ClawHub catalog + ARD discovery (The section "[Sourced references for AI cleaners, and Agentic Resource Discovery (ARD)](technical-reference-part-2.md#sourced-references-for-ai-cleaners-and-agentic-resource-discovery-ard)") |
+| 5. Community skill sharing | Users contribute device profiles and skills to a shared catalog; ARD-style discovery finds the right one at runtime | New devices and new apps the core team never saw | GitHub / ClawHub catalog + ARD discovery (The section "[Sourced references for AI cleaners, and Agentic Resource Discovery (ARD)](50-years-phone3.html#sourced-references-for-ai-cleaners-and-agentic-resource-discovery-ard)") |
 
 The learning hierarchy runs cheapest-first: try the deterministic skill (fast, safe, proven), fall back to capability-matched variant selection, fall back to VLM screen navigation only when no skill exists, and record the outcome in per-device memory so the expensive path runs less often over time. The community layer means a skill authored once for a specific Samsung settings layout or a specific WeChat version becomes available to every user with that device or app. This is the same crowdsourced-knowledge model that made SD Maid’s device coverage broad — no central team can enumerate every device and app, so the catalog must be collaborative.
 
@@ -138,12 +138,12 @@ The learning hierarchy runs cheapest-first: try the deterministic skill (fast, s
 
 #### The app-settings problem specifically
 
-App settings are the hardest surface because every app lays them out differently and most expose no API. Three tiers handle this. Tier 1: apps with a public API or documented deep-link (the agent calls it directly). Tier 2: apps with a stable settings UI (a community skill records the navigation path once, e.g. ‘Settings > Storage > Clear Cache’, and it is replayed). Tier 3: apps with unknown or changing UI (the VLM reads the current screen live and navigates by visual understanding, the way the mobile CUA clears WeChat cache while preserving chat history in The section "[The worked example: 'Clear WeChat cache but keep chat history'](technical-reference-part-2.md#the-worked-example-clear-wechat-cache-but-keep-chat-history)"). The tiers degrade gracefully: fast and cheap when a skill exists, capable and general when it does not.
+App settings are the hardest surface because every app lays them out differently and most expose no API. Three tiers handle this. Tier 1: apps with a public API or documented deep-link (the agent calls it directly). Tier 2: apps with a stable settings UI (a community skill records the navigation path once, e.g. ‘Settings > Storage > Clear Cache’, and it is replayed). Tier 3: apps with unknown or changing UI (the VLM reads the current screen live and navigates by visual understanding, the way the mobile CUA clears WeChat cache while preserving chat history in The section "[The worked example: 'Clear WeChat cache but keep chat history'](50-years-phone4.html#the-worked-example-clear-wechat-cache-but-keep-chat-history)"). The tiers degrade gracefully: fast and cheap when a skill exists, capable and general when it does not.
 
 
 ### Cloud phone and cloud gaming technology: 2026 progress
 
-The final question concerns the technology that lets an old, weak device run heavy software by executing it in the cloud — compression, latency, and cloud compute. This matters for 50 Years Phone because it is the mechanism behind Cloud Offload Mode (The section "[Open-Source Stack](technical-reference-part-1.md#open-source-stack)"): when a task is too heavy for the aging local hardware, the phone becomes a thin client and the work happens on a server. 2026 saw substantial, verifiable progress on both cloud gaming and cloud phones.
+The final question concerns the technology that lets an old, weak device run heavy software by executing it in the cloud — compression, latency, and cloud compute. This matters for 50 Years Phone because it is the mechanism behind Cloud Offload Mode (The section "[Open-Source Stack](50-years-phone6.html#open-source-stack)"): when a task is too heavy for the aging local hardware, the phone becomes a thin client and the work happens on a server. 2026 saw substantial, verifiable progress on both cloud gaming and cloud phones.
 
 
 #### Cloud gaming: the compression and latency numbers
@@ -178,7 +178,7 @@ Distinct from cloud gaming, a cloud phone is a complete virtual Android instance
 
 ### How this fits the 50 Years Phone architecture
 
-Cloud phone and cloud gaming technology validate and enable 50 Years Phone’s Cloud Offload Mode, but the project’s principles constrain how they are used. Cloud offload is an opt-in capability upgrade for heavy tasks, never the default and never a dependency. The governance spine stays on-device always (The section "[The central architectural question: on-device vs cloud for Layer 1](technical-reference-part-2.md#the-central-architectural-question-on-device-vs-cloud-for-layer-1)"). The correct use of these technologies for 50 Years Phone is precise.
+Cloud phone and cloud gaming technology validate and enable 50 Years Phone’s Cloud Offload Mode, but the project’s principles constrain how they are used. Cloud offload is an opt-in capability upgrade for heavy tasks, never the default and never a dependency. The governance spine stays on-device always (The section "[The central architectural question: on-device vs cloud for Layer 1](50-years-phone4.html#the-central-architectural-question-on-device-vs-cloud-for-layer-1)"). The correct use of these technologies for 50 Years Phone is precise.
 
 
 | Technology | Correct V50YP use | What V50YP must NOT do |
@@ -224,11 +224,11 @@ Each candidate learning source has a specific strength and a specific blind spot
 | Source | What it teaches well | Blind spot | Role in 50 Years Phone |
 | --- | --- | --- | --- |
 | Phone owner’s own use | This user’s preferences, their specific apps, their device’s quirks | Only a snapshot · no recovery from change · tiny data · privacy-sensitive | Personalisation layer only · never the sole source · stays on-device |
-| Websites / official app help pages | Documented steps, menu structures, official settings paths | Often outdated · marketing not mechanics · no pixel-level UI | Skill seeding · Firecrawl-crawled (The section "[Firecrawl and the website-to-chat toolchain for offline knowledge access](technical-reference-part-2.md#firecrawl-and-the-website-to-chat-toolchain-for-offline-knowledge-access)") into step templates |
+| Websites / official app help pages | Documented steps, menu structures, official settings paths | Often outdated · marketing not mechanics · no pixel-level UI | Skill seeding · Firecrawl-crawled (The section "[Firecrawl and the website-to-chat toolchain for offline knowledge access](50-years-phone4.html#firecrawl-and-the-website-to-chat-toolchain-for-offline-knowledge-access)") into step templates |
 | Phone-company / OEM documentation | Vendor-specific settings layouts, ADB commands, device APIs | Incomplete · vendor-specific · rarely covers third-party apps | Capability probing (The section "[How the agent learns skills across devices, OSes, and app settings](#how-the-agent-learns-skills-across-devices-oses-and-app-settings)") · authoritative for system settings |
 | Pre-training (base VLM) | General vision, language, UI conventions, common-sense navigation | No decision-centric skill · sub-optimal off-the-shelf (DigiRL finding) | The foundation model · Qwen2-VL / Bonsai · must be fine-tuned on top |
 | Distillation from a larger LLM | Cheap transfer of a big model’s reasoning into a small on-device model | Inherits the teacher’s errors · needs a good teacher · static | Trains the small on-device model · the practical path to a 1.7B agent |
-| World model | Predicting what a screen will do before acting · planning ahead (The section "[Satellite fault-tolerance techniques applied to 50 Years Phone](technical-reference-part-2.md#satellite-fault-tolerance-techniques-applied-to-50-years-phone)") | Hard to build for arbitrary apps · research-stage for GUIs | Phase 2–3 · simulate a skill’s effect before running it |
+| World model | Predicting what a screen will do before acting · planning ahead (The section "[Satellite fault-tolerance techniques applied to 50 Years Phone](50-years-phone6.html#satellite-fault-tolerance-techniques-applied-to-50-years-phone)") | Hard to build for arbitrary apps · research-stage for GUIs | Phase 2–3 · simulate a skill’s effect before running it |
 | Video (YouTube tutorials, screen recordings) | Huge free supply of real task demonstrations across apps and versions | Noisy · needs alignment of narration to actions · no ground-truth action labels | Scalable demonstration mining · a promising research track, not Phase 1 |
 
 
@@ -260,7 +260,7 @@ The ordering is the strategy. The agent ships already competent from layers 1 an
 
 | App / task | How the agent learns it | Fallback if the UI is unknown |
 | --- | --- | --- |
-| TikTok — clear cache, keep data | Community skill records the path Settings > Free up space > Clear cache · seeded from TikTok help docs | VLM reads the current screen live and navigates visually (The section "[The worked example: 'Clear WeChat cache but keep chat history'](technical-reference-part-2.md#the-worked-example-clear-wechat-cache-but-keep-chat-history)") |
+| TikTok — clear cache, keep data | Community skill records the path Settings > Free up space > Clear cache · seeded from TikTok help docs | VLM reads the current screen live and navigates visually (The section "[The worked example: 'Clear WeChat cache but keep chat history'](50-years-phone4.html#the-worked-example-clear-wechat-cache-but-keep-chat-history)") |
 | Facebook — limit background, clear media | Community skill + OEM battery-restriction path · known settings navigation | VLM identifies the media/cache entries on screen and confirms with user |
 | Maps app — download offline area, cut data use | Skill seeded from official maps help · offline-map download steps | VLM recognises the download control and dispatches the tap |
 | Any new app the agent has never seen | No skill exists yet · agent uses foundation UI understanding + live VLM | Records what worked as a new community skill for the next user |
@@ -276,7 +276,7 @@ Critically, once one user’s agent successfully works out how to manage a new T
 
 ## The computer and laptop market: a step-by-step go-to-market branch
 
-The section "[Extending 50 Years Phone to computers: the desktop agent landscape](technical-reference-part-2.md#extending-50-years-phone-to-computers-the-desktop-agent-landscape)" established that 50 Years Phone Desktop is technically feasible and that the agent components already exist. This section defines the go-to-market for the desktop branch specifically, step by step, anchored to a market event that makes the timing exceptional: the end of Windows 10 support in October 2025, which stranded hundreds of millions of functional computers. The desktop branch is not a dilution of the phone project; it is a parallel market with an even sharper, time-bound catalyst.
+The section "[Extending 50 Years Phone to computers: the desktop agent landscape](50-years-phone5.html#extending-50-years-phone-to-computers-the-desktop-agent-landscape)" established that 50 Years Phone Desktop is technically feasible and that the agent components already exist. This section defines the go-to-market for the desktop branch specifically, step by step, anchored to a market event that makes the timing exceptional: the end of Windows 10 support in October 2025, which stranded hundreds of millions of functional computers. The desktop branch is not a dilution of the phone project; it is a parallel market with an even sharper, time-bound catalyst.
 
 
 ### The catalyst: the Windows 10 end-of-life e-waste event
@@ -300,12 +300,12 @@ The parallel to the mobile thesis is exact. On phones, software bloat and abando
 
 ### The step-by-step go-to-market for the desktop branch
 
-The desktop branch follows the same staged, evidence-first discipline as the mobile launch (The section "[The execution path for a single founder](technical-reference-part-2.md#the-execution-path-for-a-single-founder)" and the launch guide), adapted for the computer market. Each step has a clear entry and exit condition.
+The desktop branch follows the same staged, evidence-first discipline as the mobile launch (The section "[The execution path for a single founder](50-years-phone3.html#the-execution-path-for-a-single-founder)" and the launch guide), adapted for the computer market. Each step has a clear entry and exit condition.
 
 
 #### Step 1 — Ship the Windows 10 rescue tool (weeks 1–4)
 
-Build the narrowest useful product first: a single tool that makes a stranded Windows 10 machine fast and clean again. It wraps the verified opencode-style capability (The section "[The open-source desktop agents: OpenClaw, opencode, Hermes](technical-reference-part-2.md#the-open-source-desktop-agents-openclaw-opencode-hermes)") into a friendly interface: analyse the machine, remove bloatware, clean disk, optimise startup, and report health. No account, no subscription, direct download. The entry condition is the existing agent components; the exit condition is a working tool that visibly speeds up a real old laptop, with before-and-after numbers.
+Build the narrowest useful product first: a single tool that makes a stranded Windows 10 machine fast and clean again. It wraps the verified opencode-style capability (The section "[The open-source desktop agents: OpenClaw, opencode, Hermes](50-years-phone5.html#the-open-source-desktop-agents-openclaw-opencode-hermes)") into a friendly interface: analyse the machine, remove bloatware, clean disk, optimise startup, and report health. No account, no subscription, direct download. The entry condition is the existing agent components; the exit condition is a working tool that visibly speeds up a real old laptop, with before-and-after numbers.
 
 
 #### Step 2 — Launch to the Windows 10 refugee community (weeks 4–8)
@@ -320,7 +320,7 @@ For machines where staying on Windows 10 is untenable, offer an AI-guided migrat
 
 #### Step 4 — The institutional fleet offering (months 4–12)
 
-Schools, libraries, non-profits, and small businesses hold large fleets of the stranded machines and face ESG and cost pressure to neither buy new nor create e-waste. Offer 50 Years Phone Desktop as a fleet-management tool: central health dashboard, per-device predictive failure warnings, and documented life-extension for compliance reporting. This is the FDE motion from The section "[Palantir FDE: the model 50 Years Phone Phase 2 should copy](technical-reference-part-2.md#palantir-fde-the-model-50-years-phone-phase-2-should-copy)" applied to desktop — embed with the first institutions, build fleet profiles, and let the compliance value (CSRD, e-waste reduction reporting) drive adoption. The exit condition is the first paying institutional pilots.
+Schools, libraries, non-profits, and small businesses hold large fleets of the stranded machines and face ESG and cost pressure to neither buy new nor create e-waste. Offer 50 Years Phone Desktop as a fleet-management tool: central health dashboard, per-device predictive failure warnings, and documented life-extension for compliance reporting. This is the FDE motion from The section "[Palantir FDE: the model 50 Years Phone Phase 2 should copy](50-years-phone4.html#palantir-fde-the-model-50-years-phone-phase-2-should-copy)" applied to desktop — embed with the first institutions, build fleet profiles, and let the compliance value (CSRD, e-waste reduction reporting) drive adoption. The exit condition is the first paying institutional pilots.
 
 
 #### Step 5 — The cross-device unified offering (months 12+)
@@ -384,8 +384,8 @@ Android is Phase 1 because it is where the governance thesis is fully provable a
 | --- | --- | --- |
 | OpenMinis | Native Alpine Linux sandbox (PRoot), Shizuku, skills, memory, multi-model, cross-platform | Best cross-platform foundation · fork or add longevity skills on top |
 | Operit AI | Full Ubuntu 24 environment, MNN + llama.cpp local models, GUI automation (AutoGLM + virtual screen), 40+ tools, MCP | Strongest Android-only base · ship Device Doctor as an Operit SKILL package |
-| Termux + proot-distro | The Phase 0/1 Linux environment for scripts | Stage 0 telemetry and cleanup scripts (The section "[The 50 Years Phone Phase 1 automation: complete implementation](technical-reference-part-2.md#the-50-years-phone-phase-1-automation-complete-implementation)") |
-| DroidRun / PokeClaw / CellClaw / OpenDroid | Local-first accessibility + ADB UI automation agents | Reference implementations and UI-execution layer (The section "[TuriX-CUA and the mobile computer-use agent gap](technical-reference-part-2.md#turix-cua-and-the-mobile-computer-use-agent-gap)") |
+| Termux + proot-distro | The Phase 0/1 Linux environment for scripts | Stage 0 telemetry and cleanup scripts (The section "[The 50 Years Phone Phase 1 automation: complete implementation](50-years-phone6.html#the-50-years-phone-phase-1-automation-complete-implementation)") |
+| DroidRun / PokeClaw / CellClaw / OpenDroid | Local-first accessibility + ADB UI automation agents | Reference implementations and UI-execution layer (The section "[TuriX-CUA and the mobile computer-use agent gap](50-years-phone4.html#turix-cua-and-the-mobile-computer-use-agent-gap)") |
 | Google ADK + Gemini Nano / AppFunctions | Official on-device agent framework + MCP-like function calling | Lower-risk official-path option for future compatibility |
 
 
@@ -395,10 +395,10 @@ Android is Phase 1 because it is where the governance thesis is fully provable a
 | Technology | Status | Notes |
 | --- | --- | --- |
 | Shizuku | The standard · ADB-level system APIs without root | Best current path · Wireless Debugging (Android 11+) or USB · preserves Play Integrity |
-| ADB-over-WiFi (manual) | Works, no root | Stage 1 scripts · re-pair after reboot (The section "[The 50 Years Phone Phase 1 automation: complete implementation](technical-reference-part-2.md#the-50-years-phone-phase-1-automation-complete-implementation)") |
+| ADB-over-WiFi (manual) | Works, no root | Stage 1 scripts · re-pair after reboot (The section "[The 50 Years Phone Phase 1 automation: complete implementation](50-years-phone6.html#the-50-years-phone-phase-1-automation-complete-implementation)") |
 | Dhizuku (Device Owner sharing) | Alternative | Fallback or complementary permission channel |
 | Accessibility services | Alternative | For UI automation where system APIs are unavailable |
-| RISK: Google local-ADB restriction | Under evaluation, July 2026 | Could affect Shizuku AND Termux · keep the permission channel modular (The section "[Resolving the hard question: how a non-root app gains permission to act](part-1.md#resolving-the-hard-question-how-a-non-root-app-gains-permission-to-act)") |
+| RISK: Google local-ADB restriction | Under evaluation, July 2026 | Could affect Shizuku AND Termux · keep the permission channel modular (The section "[Resolving the hard question: how a non-root app gains permission to act](50-years-phone2.html#resolving-the-hard-question-how-a-non-root-app-gains-permission-to-act)") |
 
 
 #### Device health, resource control, and safe updates (the differentiator)
@@ -412,19 +412,19 @@ Android is Phase 1 because it is where the governance thesis is fully provable a
 | Process Memory Guardian Daemon (pmgd) | Android-native memory-limit enforcement | ZeroClaw memory governance |
 | Adaptive Battery / App Standby Buckets | System app-usage prediction, monitorable via Shizuku/ADB | ADDS input signal |
 | Android A/B (seamless) updates | Native dual-slot updates with automatic rollback | Maps to the MCUboot/Voyager safe-update pattern |
-| Universal Android Debloater (UAD-ng) | Safe bloat removal via Shizuku/ADB | Debloat skill (The section "[Win11Debloat: the desktop precedent for 50 Years Phone’s Android debloat](technical-reference-part-2.md#win11debloat-the-desktop-precedent-for-50-years-phones-android-debloat)" discipline) |
+| Universal Android Debloater (UAD-ng) | Safe bloat removal via Shizuku/ADB | Debloat skill (The section "[Win11Debloat: the desktop precedent for 50 Years Phone’s Android debloat](50-years-phone4.html#win11debloat-the-desktop-precedent-for-50-years-phones-android-debloat)" discipline) |
 
 
 ### iPhones — control plane plus on-device inference only
 
-As established in The section "[Can 50 Years Phone run on iPhone? The honest feasibility analysis](technical-reference-part-2.md#can-50-years-phone-run-on-iphone-the-honest-feasibility-analysis)", the full governance layer cannot run on iOS — Apple forbids the background daemons, cgroups, ADB, and cross-app access it requires. What can run is a control-plane companion plus on-device inference. The usable stack is therefore narrower but real.
+As established in The section "[Can 50 Years Phone run on iPhone? The honest feasibility analysis](50-years-phone4.html#can-50-years-phone-run-on-iphone-the-honest-feasibility-analysis)", the full governance layer cannot run on iOS — Apple forbids the background daemons, cgroups, ADB, and cross-app access it requires. What can run is a control-plane companion plus on-device inference. The usable stack is therefore narrower but real.
 
 
 | Technology | What it provides | How V50YP uses it |
 | --- | --- | --- |
 | Hermex (uzairansaruzi/hermex) | Native SwiftUI app controlling a self-hosted Hermes server · no relay | The proven control-plane pattern · iPhone commands a V50YP agent on other hardware |
 | OpenMinis (iOS build) | iSH-based Linux sandbox, deep iOS integration (Health, Calendar, HomeKit, etc.), skills, memory | The most capable on-device iOS agent substrate available |
-| PrismML Bonsai (iOS XCFramework) | 1-bit and 1.58-bit ternary local models · ships an iOS XCFramework | On-device private inference on iPhone (The section "[What CAN run on iPhone: the control-plane + inference subset](technical-reference-part-2.md#what-can-run-on-iphone-the-control-plane--inference-subset)") |
+| PrismML Bonsai (iOS XCFramework) | 1-bit and 1.58-bit ternary local models · ships an iOS XCFramework | On-device private inference on iPhone (The section "[What CAN run on iPhone: the control-plane + inference subset](50-years-phone4.html#what-can-run-on-iphone-the-control-plane--inference-subset)") |
 | iOS public APIs (BatteryState, storage) | Read own-device battery and storage · advisory only | Own-device health advice (cannot act on the system) |
 | OpenDisplay (peetzweg/opendisplay) | iPhone as a second monitor for a Mac · self-hosted, no relay | Reference for phone-as-repurposable-hardware |
 
@@ -433,7 +433,7 @@ The honest boundary repeats here: on iPhone, 50 Years Phone Companion advises ab
 
 ### Computers and laptops — Windows, macOS, Linux
 
-The desktop branch (The section "[Extending 50 Years Phone to computers: the desktop agent landscape](technical-reference-part-2.md#extending-50-years-phone-to-computers-the-desktop-agent-landscape)", 92) has an advantage over mobile: no locked sandbox. PowerShell, systemd, and launchd give a user-authorised agent deep legitimate access by design, and native whole-system rollback is more mature than on mobile.
+The desktop branch (The section "[Extending 50 Years Phone to computers: the desktop agent landscape](50-years-phone5.html#extending-50-years-phone-to-computers-the-desktop-agent-landscape)", 92) has an advantage over mobile: no locked sandbox. PowerShell, systemd, and launchd give a user-authorised agent deep legitimate access by design, and native whole-system rollback is more mature than on mobile.
 
 
 #### Agent substrate
@@ -441,7 +441,7 @@ The desktop branch (The section "[Extending 50 Years Phone to computers: the des
 
 | Technology | Platform | How V50YP uses it |
 | --- | --- | --- |
-| opencode | Windows/macOS/Linux | Verified: PowerShell maintenance from plain English · 36s crash analysis, 1.38GB freed, 26 bloatware removed (The section "[The open-source desktop agents: OpenClaw, opencode, Hermes](technical-reference-part-2.md#the-open-source-desktop-agents-openclaw-opencode-hermes)") |
+| opencode | Windows/macOS/Linux | Verified: PowerShell maintenance from plain English · 36s crash analysis, 1.38GB freed, 26 bloatware removed (The section "[The open-source desktop agents: OpenClaw, opencode, Hermes](50-years-phone5.html#the-open-source-desktop-agents-openclaw-opencode-hermes)") |
 | OpenClaw Desktop / OpenClaw core | Windows/macOS/Linux | Native agent framework · one-click Windows installer |
 | OpenAgents | macOS/Windows/Linux | Launcher/daemon running OpenClaw, Hermes as background agents |
 | Hermes Agent (native) | Cross-platform | The brain layer · same as mobile, native on desktop |
@@ -457,7 +457,7 @@ The desktop branch (The section "[Extending 50 Years Phone to computers: the des
 | Windows System Restore | Windows | Native whole-system rollback before any change |
 | APFS snapshots | macOS | Native filesystem rollback |
 | Timeshift / ZFS / Btrfs snapshots | Linux | Native whole-system rollback |
-| Win11Debloat (Raphire) | Windows | Reference for backup-before-change debloat (The section "[Win11Debloat: the desktop precedent for 50 Years Phone’s Android debloat](technical-reference-part-2.md#win11debloat-the-desktop-precedent-for-50-years-phones-android-debloat)") |
+| Win11Debloat (Raphire) | Windows | Reference for backup-before-change debloat (The section "[Win11Debloat: the desktop precedent for 50 Years Phone’s Android debloat](50-years-phone4.html#win11debloat-the-desktop-precedent-for-50-years-phones-android-debloat)") |
 | Windows Predictive Health (reference) | Windows (Copilot+) | Microsoft’s own ML failure forecasting · the model V50YP brings to excluded old hardware |
 
 The desktop catalyst remains the Windows 10 end-of-support event: roughly 240 million functional PCs stranded, the sharpest, most time-bound market wedge in the whole project (The section "[The computer and laptop market: a step-by-step go-to-market branch](#the-computer-and-laptop-market-a-step-by-step-go-to-market-branch)").
@@ -472,9 +472,9 @@ Some layers are identical regardless of device — they are what makes 50 Years 
 | --- | --- | --- |
 | Hermes Agent / OpenClaw | The shared agent brain · natural-language intent, memory | Phone + iPhone (remote) + computer |
 | Local inference: llama.cpp, MNN, ONNX Runtime Mobile, PrismML Bonsai | On-device models · no cloud dependency | All · model choice varies by RAM |
-| MCP + A2A + ARD | Protocol stack: discover, invoke, hand off (The section "[Agent communication architecture: MBSE, MCP, guardrails, and the complete protocol stack](technical-reference-part-2.md#agent-communication-architecture-mbse-mcp-guardrails-and-the-complete-protocol-stack)", 88) | All · Layer 2 service agents |
+| MCP + A2A + ARD | Protocol stack: discover, invoke, hand off (The section "[Agent communication architecture: MBSE, MCP, guardrails, and the complete protocol stack](50-years-phone6.html#agent-communication-architecture-mbse-mcp-guardrails-and-the-complete-protocol-stack)", 88) | All · Layer 2 service agents |
 | MEMORY.md + skill catalog | Per-device memory + community-shared skills (The section "[Cross-device agents, skill learning, and cloud phone technology](#cross-device-agents-skill-learning-and-cloud-phone-technology)"–91) | All |
-| White-box execution + evidence ledger | AI proposes, rules verify, user confirms, ledger records (The section "[White-box AI execution system: the architecture for verifiable agents](technical-reference-part-2.md#white-box-ai-execution-system-the-architecture-for-verifiable-agents)") | All · the trust model |
+| White-box execution + evidence ledger | AI proposes, rules verify, user confirms, ledger records (The section "[White-box AI execution system: the architecture for verifiable agents](50-years-phone6.html#white-box-ai-execution-system-the-architecture-for-verifiable-agents)") | All · the trust model |
 | MCUboot A/B pattern / native rollback | Safe update with automatic revert | All · native substrate differs per platform |
 | NASA cFS-style modularity | Architectural north star: modular, hot-swappable, platform-independent | All · the design philosophy |
 
@@ -499,10 +499,10 @@ Two open-source projects confirm that the natural-language-to-system-command pat
 
 | Project | What it does | Verified detail | Relevance to V50YP Desktop |
 | --- | --- | --- | --- |
-| WinVoice (github.com/Clebson-Torres/WinVoice) | Offline Windows voice assistant · turns natural language into PowerShell and executes it | Uses local Ollama + Gemma (gemma3:4b) · confirms by voice before executing · CPU fallback if no GPU · prompt-driven command mapping in prompts.py | The clearest existing implementation of intent → PowerShell → confirm → execute · exactly the Device Doctor loop on desktop (The section "[Microsoft Mu as the blueprint: building a small settings model for old phones](part-1.md#microsoft-mu-as-the-blueprint-building-a-small-settings-model-for-old-phones)") |
+| WinVoice (github.com/Clebson-Torres/WinVoice) | Offline Windows voice assistant · turns natural language into PowerShell and executes it | Uses local Ollama + Gemma (gemma3:4b) · confirms by voice before executing · CPU fallback if no GPU · prompt-driven command mapping in prompts.py | The clearest existing implementation of intent → PowerShell → confirm → execute · exactly the Device Doctor loop on desktop (The section "[Microsoft Mu as the blueprint: building a small settings model for old phones](50-years-phone2.html#microsoft-mu-as-the-blueprint-building-a-small-settings-model-for-old-phones)") |
 | talk2windows (github.com/fleschutz/talk2windows) | Controls the Windows desktop by voice · maps spoken commands to PowerShell scripts | Wake-word + verb-subject command scheme · large library of ready PowerShell scripts · uses Serenade for speech | A catalogue of proven desktop maintenance/control scripts to adapt as ZeroClaw desktop skills |
 
-The key lesson from WinVoice is that it validates the whole architecture on the desktop with a small local model: it takes a spoken request, has a local Ollama model translate it to a PowerShell command guided by a strict prompt, confirms by voice, and only then executes. That is the same pipeline as the 50 Years Phone Device Doctor — intent in, a small model maps to an action, the user confirms, the system executes — running fully offline. It is a working desktop proof of the The section "[Microsoft Mu as the blueprint: building a small settings model for old phones](part-1.md#microsoft-mu-as-the-blueprint-building-a-small-settings-model-for-old-phones)" Mu-style pattern using open components. talk2windows contributes a large, ready-made library of PowerShell control scripts that can be adapted into the desktop skill catalogue rather than written from scratch. Note that a specific project named ‘EVA’ raised in the same discussion could not be verified against a clear repository and is therefore not asserted here.
+The key lesson from WinVoice is that it validates the whole architecture on the desktop with a small local model: it takes a spoken request, has a local Ollama model translate it to a PowerShell command guided by a strict prompt, confirms by voice, and only then executes. That is the same pipeline as the 50 Years Phone Device Doctor — intent in, a small model maps to an action, the user confirms, the system executes — running fully offline. It is a working desktop proof of the The section "[Microsoft Mu as the blueprint: building a small settings model for old phones](50-years-phone2.html#microsoft-mu-as-the-blueprint-building-a-small-settings-model-for-old-phones)" Mu-style pattern using open components. talk2windows contributes a large, ready-made library of PowerShell control scripts that can be adapted into the desktop skill catalogue rather than written from scratch. Note that a specific project named ‘EVA’ raised in the same discussion could not be verified against a clear repository and is therefore not asserted here.
 
 ***WinVoice proves the Device Doctor loop already works on the desktop with a small offline model: natural language in, local model maps to a PowerShell command, confirm, execute — fully offline. 50 Years Phone Desktop adds what WinVoice does not have: device-health telemetry, predictive maintenance, and the longevity focus.***
 
@@ -524,7 +524,7 @@ The design separates three kinds of state by how they are restored after a reset
 
 #### The model is a cache, not a treasure
 
-The on-device model is roughly a 200MB quantised file bundled in the app or fetched on first run (The section "[Can it run on an OLD phone? Yes — small models are ideal for legacy hardware](part-1.md#can-it-run-on-an-old-phone-yes--small-models-are-ideal-for-legacy-hardware)"). If a factory reset removes it, the user reinstalls the app and the model returns unchanged — there is nothing unique in the model that a reset can destroy. The model should therefore be treated architecturally as a cache: reproducible, re-downloadable, and never the sole home of anything the user would miss.
+The on-device model is roughly a 200MB quantised file bundled in the app or fetched on first run (The section "[Can it run on an OLD phone? Yes — small models are ideal for legacy hardware](50-years-phone2.html#can-it-run-on-an-old-phone-yes--small-models-are-ideal-for-legacy-hardware)"). If a factory reset removes it, the user reinstalls the app and the model returns unchanged — there is nothing unique in the model that a reset can destroy. The model should therefore be treated architecturally as a cache: reproducible, re-downloadable, and never the sole home of anything the user would miss.
 
 
 #### The user profile is the treasure, and it must be portable
@@ -541,11 +541,11 @@ After a factory reset, recovery is:
           with its memory intact - a recoverable event, not a loss.
 ```
 
-This design also answers the deeper point behind the community critique that a factory reset often does not make an old phone dramatically faster (discussed with the evidence base in The section "[Evidence base and precise problem framing: what is proven, what is vision](technical-reference-part-2.md#evidence-base-and-precise-problem-framing-what-is-proven-what-is-vision)"). A reset wipes the software layer — including the model — but it cannot touch physical battery wear or thermal degradation, and it does not prevent software aging from recurring as apps are reinstalled and used. 50 Years Phone is precisely the layer that keeps the phone healthy after the reset, continuously, and that predicts the physical degradation a reset can never address. The correct framing is that a factory reset and 50 Years Phone are complementary: the reset is a one-time clean slate, and the Device Doctor is the ongoing maintenance that keeps the slate clean and forecasts the hardware problems a reset ignores.
+This design also answers the deeper point behind the community critique that a factory reset often does not make an old phone dramatically faster (discussed with the evidence base in The section "[Evidence base and precise problem framing: what is proven, what is vision](50-years-phone2.html#evidence-base-and-precise-problem-framing-what-is-proven-what-is-vision)"). A reset wipes the software layer — including the model — but it cannot touch physical battery wear or thermal degradation, and it does not prevent software aging from recurring as apps are reinstalled and used. 50 Years Phone is precisely the layer that keeps the phone healthy after the reset, continuously, and that predicts the physical degradation a reset can never address. The correct framing is that a factory reset and 50 Years Phone are complementary: the reset is a one-time clean slate, and the Device Doctor is the ongoing maintenance that keeps the slate clean and forecasts the hardware problems a reset ignores.
 
 **The two additions, summarised**
 - WinVoice (Clebson-Torres/WinVoice) and talk2windows (fleschutz/talk2windows) are verified open-source desktop references · WinVoice proves the offline intent → PowerShell → confirm → execute loop with a small local model · talk2windows offers a ready library of control scripts
 - ‘EVA’ from the same discussion is not verified and is not asserted as a reference
 - Factory reset erases the app, the model, and app-private data — by design · the model is a ~200MB re-downloadable cache, not unique data, so its loss is trivial
 - The precious state is the user’s MEMORY.md, preferences, and evidence ledger · provide one-tap encrypted export/import to a user-owned location so a reset is recoverable and honours local-first
-- A reset and 50 Years Phone are complementary: the reset is a one-time clean slate, the Device Doctor is ongoing maintenance and predicts the physical battery/thermal aging a reset cannot fix
+- A reset and 50 Years Phone are complementary: the reset is a one-time clean slate, the Device Doctor is ongoing maintenance and predicts the physical battery/thermal aging a reset cannot
